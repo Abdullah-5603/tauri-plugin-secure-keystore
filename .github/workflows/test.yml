@@ -1,0 +1,84 @@
+name: Test
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: oven-sh/setup-bun@v2
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libdbus-1-dev gnome-keyring dbus-x11
+      - run: bun install && bun run build
+      - name: Unit tests
+        run: cargo test
+      - name: Credential store test (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          dbus-run-session -- bash -c 'echo ci | gnome-keyring-daemon --unlock --components=secrets && cargo test --test desktop -- --ignored'
+      - name: Credential store test
+        if: runner.os != 'Linux'
+        run: cargo test --test desktop -- --ignored
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-linux-android
+      - uses: oven-sh/setup-bun@v2
+      - name: Build example APK
+        run: |
+          bun install && bun run build
+          cd examples/tauri-app
+          bun install
+          ln -sf ../node_modules/@tauri-apps/cli/tauri.js src-tauri/tauri
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          bun run tauri android build --debug --target x86_64 --apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: bun tests/e2e/android.mjs examples/tauri-app/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
+
+  ios-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+      - uses: oven-sh/setup-bun@v2
+      - name: Build example app for the simulator
+        run: |
+          bun install && bun run build
+          cd examples/tauri-app
+          bun install
+          bun run tauri ios init --ci
+          bun run tauri ios build --debug --target aarch64-sim --ci

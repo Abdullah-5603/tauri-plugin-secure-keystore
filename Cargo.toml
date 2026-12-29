@@ -30,3 +30,6 @@ keyring = "4"
 
 [build-dependencies]
 tauri-plugin = { version = "2", features = ["build"] }
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
