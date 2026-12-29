@@ -45,8 +45,8 @@ For a bug, include:
 
 ### Security vulnerabilities
 
-**Do not open a public issue.** Email abdullah72308@gmail.com with the affected
-version, platform and steps to reproduce.
+**Do not open a public issue.** Follow the [security policy](SECURITY.md) to
+report it privately.
 
 ## No AI-generated code
 

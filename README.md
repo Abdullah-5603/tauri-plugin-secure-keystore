@@ -464,7 +464,7 @@ a pull request: external PRs must not contain AI-generated code, and every commi
 needs a DCO sign-off (`git commit -s`).
 
 - [Changelog](CHANGELOG.md)
-- [Reporting a security vulnerability](CONTRIBUTING.md#security-vulnerabilities)
+- [Reporting a security vulnerability](SECURITY.md)
 - Licenses: [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE)
 
 ## License
