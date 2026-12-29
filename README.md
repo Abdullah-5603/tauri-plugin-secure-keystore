@@ -457,6 +457,16 @@ not as a defense against a fully compromised device.
 | `UnsupportedPlatform` | `requireAuth: "os"` used on desktop |
 | `ReservedKey` | An item key collides with the plugin's own internal storage key |
 
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening
+a pull request: external PRs must not contain AI-generated code, and every commit
+needs a DCO sign-off (`git commit -s`).
+
+- [Changelog](CHANGELOG.md)
+- [Reporting a security vulnerability](CONTRIBUTING.md#security-vulnerabilities)
+- Licenses: [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE)
+
 ## License
 
 MIT OR Apache-2.0, matching the rest of the Tauri plugin ecosystem.
