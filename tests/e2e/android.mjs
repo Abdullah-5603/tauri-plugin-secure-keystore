@@ -102,7 +102,8 @@ check("change password", await call("change_lock_password",
 await restart();
 check("plain survives restart", await call("get_item", { key: "k" }), "v2");
 check("locked after restart", await call("get_item", { key: "p", ...P }), /locked/);
-await call("unlock_with_password", { password: "second-pass-456" });
+check("unlock after restart", await call("unlock_with_password", { password: "second-pass-456" }), null);
+check("status after unlock", await call("lock_status"), { hasLockPassword: true, unlocked: true });
 check("item after password change", await call("get_item", { key: "p", ...P }), "secret");
 
 // Known bug: plain and password items share storage. Remove `true` once fixed.
