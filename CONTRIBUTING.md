@@ -57,7 +57,7 @@ understands it and can explain it.
 
 | Not accepted | Fine |
 |---|---|
-| Code, tests or docs written by AI tools (ChatGPT, Claude, Copilot, Cursor and similar), even if edited afterwards | Code you wrote yourself |
+| Code, tests or docs written by AI tools (ChatGPT, Copilot, Cursor and similar), even if edited afterwards | Code you wrote yourself |
 | AI-written PR descriptions or review replies | Non-AI tools such as `rustfmt`, `clippy` and IDE refactoring |
 
 A PR that appears to be AI-generated may be closed without a detailed review.
