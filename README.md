@@ -463,6 +463,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before openin
 a pull request: external PRs must not contain AI-generated code, and every commit
 needs a DCO sign-off (`git commit -s`).
 
+- [Testing guide](TESTING.md)
 - [Changelog](CHANGELOG.md)
 - [Reporting a security vulnerability](SECURITY.md)
 - Licenses: [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE)

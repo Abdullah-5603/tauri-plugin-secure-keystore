@@ -122,8 +122,7 @@ them by hand, but do commit the changes.
 
 ## Testing
 
-`cargo test` covers the password lock logic only. Test everything else by hand
-in the example app and list the platforms you tested in your PR.
+Follow the [testing guide](TESTING.md) and list what you tested in your PR.
 
 ## Commits and sign-off
 
