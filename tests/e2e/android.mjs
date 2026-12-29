@@ -45,7 +45,7 @@ function evaluate(expression) {
 // Resolves to {value} on success or {error} on failure.
 const call = (cmd, args = {}) =>
   evaluate(`window.__TAURI_INTERNALS__.invoke("plugin:secure-keystore|${cmd}", ${JSON.stringify(args)})
-    .then((r) => ({ value: r?.value ?? r }), (e) => ({ error: String(e) }))`);
+    .then((r) => ({ value: r && typeof r === "object" && "value" in r ? r.value : r }), (e) => ({ error: String(e) }))`);
 
 function check(name, result, want, known = false) {
   const pass = want instanceof RegExp ? want.test(result.error ?? "")
