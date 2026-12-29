@@ -11,6 +11,9 @@ let failed = 0;
 
 async function restart() {
   ws?.close();
+  // The plugin saves with SharedPreferences.apply(), which writes in the
+  // background. Give it time before killing the app.
+  await sleep(3000);
   adb("shell", "am", "force-stop", APP);
   adb("shell", "am", "start", "-n", `${APP}/.MainActivity`);
   for (let i = 0; i < 60; i++) {
