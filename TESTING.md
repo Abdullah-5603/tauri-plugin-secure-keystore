@@ -5,6 +5,9 @@ request. Use test data only, never real secrets.
 
 ## 1. Automated tests
 
+CI runs these, plus credential storage tests on three desktop systems and an
+Android emulator test (`tests/e2e/android.mjs`), on every pull request.
+
 ```bash
 bun install && bun run build
 cargo test

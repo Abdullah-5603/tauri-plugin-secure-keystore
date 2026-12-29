@@ -111,6 +111,9 @@ desktop, where there's no OS biometric prompt to hook into at all.
   is **not** available (no per-item OS prompt exists on desktop) and
   returns a clear error; `requireAuth: "password"` works normally.
 
+**Help wanted:** `0.0.3-beta.1` has not been tested on real iOS or Android
+devices. If you can test it, see [what is still untested](https://github.com/Abdullah-5603/tauri-plugin-secure-keystore/issues/1).
+
 ## Install
 
 `src-tauri/Cargo.toml`:
